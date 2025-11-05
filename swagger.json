@@ -1,0 +1,37 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Indicadores de QA API",
+    "version": "1.0.0",
+    "description": "API para calcular indicadores de qualidade de testes e gerar relatórios automáticos"
+  },
+  "paths": {
+    "/indicadores": {
+      "post": {
+        "summary": "Calcula os indicadores e gera relatório",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "planejados": { "type": "integer" },
+                  "executados": { "type": "integer" },
+                  "sucesso": { "type": "integer" },
+                  "falha": { "type": "integer" }
+                },
+                "required": ["planejados", "executados", "sucesso", "falha"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Indicadores calculados e relatório gerado"
+          }
+        }
+      }
+    }
+  }
+}
